@@ -1,5 +1,6 @@
 import pygame
-from algorithms.search import dfs, bfs, uniform_cost_search
+from algorithms.uninformed_search import dfs, bfs, uniform_cost_search
+from algorithms.informed_search import a_star
 import time
 
 pygame.init()
@@ -13,7 +14,7 @@ clock = pygame.time.Clock()
 running = True
 ANIMATION_DELAY = 120
 
-last_update = {"DFS": 0, "BFS": 0, "UCS": 0}
+last_update = {"DFS": 0, "BFS": 0, "UCS": 0, "A*": 0}
 
 # Grid settings
 CELL_SIZE = 25
@@ -57,7 +58,8 @@ grid = [[0 for _ in range(16)] for _ in range(12)]
 path_dfs = None
 path_bfs = None
 path_ucs = None
-path_index = {"DFS": 0, "BFS": 0, "UCS": 0}
+path_a_star = None
+path_index = {"DFS": 0, "BFS": 0, "UCS": 0, "A*": 0}
 
 
 def draw_grid(grid):
@@ -113,6 +115,7 @@ while running:
                     path_dfs = dfs(grid, start_pos, end_pos)
                     path_bfs = bfs(grid, start_pos, end_pos)
                     path_ucs = uniform_cost_search(grid, start_pos, end_pos)
+                    path_a_star = a_star(grid, start_pos, end_pos)
             elif event.key == pygame.K_r:
                 grid = [[0 for _ in range(16)] for _ in range(12)]
                 start_pos = None
@@ -120,7 +123,7 @@ while running:
                 path_dfs = None
                 path_bfs = None
                 path_ucs = None
-
+                path_a_star = None
     screen.fill((255, 255, 255))
 
     draw_grid(grid)
@@ -164,6 +167,16 @@ while running:
             if current_time - last_update["UCS"] > ANIMATION_DELAY:
                 path_index["UCS"] += 1
                 last_update["UCS"] = current_time
+
+    if path_a_star:
+        current_time = pygame.time.get_ticks()
+        draw_path(path_a_star, path_index["A*"], color=(255, 165, 0))
+        if path_index["A*"] < len(path_a_star):
+            if current_time - last_update["A*"] > ANIMATION_DELAY:
+                path_index["A*"] += 1
+                last_update["A*"] = current_time
+
+    print(f"DFS: {len(path_dfs) if path_dfs else 'No path'} | BFS: {len(path_bfs) if path_bfs else 'No path'} | UCS: {len(path_ucs) if path_ucs else 'No path'} | A*: {len(path_a_star) if path_a_star else 'No path'}")
 
     pygame.display.flip()
     clock.tick(60)

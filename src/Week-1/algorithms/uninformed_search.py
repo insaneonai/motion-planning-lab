@@ -94,6 +94,6 @@ def get_neighbors(grid, node):
     neighbors = []
     for dx, dy in ds:
         new_x, new_y = node[0] + dx, node[1] + dy
-        if 0 <= new_x < len(grid[0]) and 0 <= new_y < len(grid):
+        if 0 <= new_x < len(grid[0]) and 0 <= new_y < len(grid) and (grid[new_y][new_x] != WALL):
             neighbors.append((new_x, new_y))
     return neighbors
