@@ -1,95 +1,370 @@
-# Pathfinding Playground
+# Autonomous Navigation Lab
 
-A simple project-based repository to learn pathfinding and navigation algorithms visually using Python and Pygame.
+A project-based journey into:
 
----
+- pathfinding
+- autonomous navigation
+- obstacle avoidance
+- motion planning
+- robotics-inspired simulation
 
-# 🎯 Goal
-
-Learn how navigation systems work by implementing classic graph traversal and shortest path algorithms on a 2D grid.
-
-This phase focuses on:
-
-- grid representation
-- graph traversal
-- shortest path finding
-- heuristic search
+The goal of this repository is to gradually build intuition for how real autonomous systems navigate and avoid collisions in real time.
 
 ---
 
 # 🛠️ Tech Stack
 
+## Core
 - Python
-- Pygame
 - NumPy
 
+## Visualization
+- Pygame
+
+## Geometry
+- Shapely
+
+## Optimization
+- CVXPY
+- OSQP
+
+## Physics Simulation
+- PyBullet
+
 ---
 
-# 📚 Algorithms Covered
+# 🟢 Phase 1 — Graph Navigation Foundations
 
-- DFS (Depth First Search)
-- BFS (Breadth First Search)
-- Dijkstra’s Algorithm
-- A\* Search
+## 🎯 Goal
+Learn how pathfinding and shortest path algorithms work.
 
----
-
-# 🧠 Concepts Learned
-
-- Graphs
-- Nodes & neighbors
-- Queues & priority queues
+## Topics
+- Grid representation
+- Graph traversal
 - Heuristics
-- Grid-based navigation
+- Priority queues
 
----
+## Algorithms
+- DFS
+- BFS
+- Dijkstra
+- A*
 
-# 📦 Project Deliverable
-
-## Interactive Pathfinding Visualizer
+## Deliverable
+✅ Interactive Pathfinding Visualizer
 
 ### Features
-
 - Draw obstacles
-- Select source & destination
-- Visualize search process
+- Set source & destination
+- Visualize search
 - Compare algorithms
-- Show shortest path
+
+## Outcome
+Understand:
+- graph-based navigation
+- shortest path search
+- heuristic planning
 
 ---
 
-# 🚀 Future Plans
+# 🟡 Phase 2 — Continuous Motion & Steering
 
-Later phases will explore:
+## 🎯 Goal
+Move from grid-based movement to smooth autonomous motion.
 
+## Topics
+- Vectors
+- Velocity
+- Acceleration
+- Steering forces
+
+## Behaviors
+- Seek
+- Flee
+- Arrive
+- Wander
+
+## Deliverable
+✅ Autonomous Agent Simulator
+
+### Features
+- Smooth movement
+- Velocity visualization
+- Steering behaviors
+
+## Outcome
+Understand:
+- continuous movement systems
 - steering behaviors
-- obstacle avoidance
-- multi-agent systems
-- trajectory planning
-- robotics-inspired navigation
+- reactive motion
 
 ---
 
-# ▶️ Run Project
+# 🔵 Phase 3 — Reactive Obstacle Avoidance
 
-```bash
-pip install pygame numpy
-python main.py
-```
+## 🎯 Goal
+Learn real-time obstacle avoidance.
+
+## Topics
+- Collision detection
+- Raycasting
+- Repulsion fields
+- Steering correction
+
+## Algorithms
+- Potential Fields
+- Wall avoidance
+- Obstacle steering
+
+## Deliverable
+✅ Real-Time Obstacle Avoidance Simulator
+
+### Features
+- Static obstacles
+- Sensor rays
+- Avoidance vectors
+- Steering visualization
+
+## Outcome
+Understand:
+- local obstacle avoidance
+- reactive navigation
+- geometric collision intuition
 
 ---
 
-# 📷 Preview
+# 🔴 Phase 4 — Predictive Collision Avoidance
 
-Coming soon...
+## 🎯 Goal
+Predict future collisions before they happen.
+
+## Topics
+- Relative velocity
+- Collision cones
+- Trajectory prediction
+- Time-to-collision
+
+## Algorithms
+- Velocity Obstacles (VO)
+- Reciprocal Velocity Obstacles (RVO)
+- ORCA
+
+## Deliverable
+✅ Dynamic Multi-Agent Simulator
+
+### Features
+- Moving agents
+- Predictive avoidance
+- Future trajectory rendering
+- Crowd navigation
+
+## Outcome
+Understand:
+- predictive planning
+- cooperative avoidance
+- safe velocity selection
 
 ---
 
-# 📖 Learning Objective
+# 🟣 Phase 5 — Robot Kinematics & Constraints
 
-By the end of this phase, you should understand:
+## 🎯 Goal
+Learn physically feasible robot motion.
 
-- how pathfinding works internally
-- how graphs are represented in grids
-- differences between BFS, Dijkstra, and A\*
-- how heuristics improve search efficiency
+## Topics
+- Turning radius
+- Acceleration limits
+- Nonholonomic motion
+- Feasible trajectories
+
+## Algorithms
+- Dubins paths
+- Trajectory rollout
+
+## Deliverable
+✅ Car/Drone Kinematic Simulator
+
+### Features
+- Constrained turning
+- Acceleration limits
+- Realistic motion
+
+## Outcome
+Understand:
+- robot motion constraints
+- feasible trajectory generation
+
+---
+
+# 🟠 Phase 6 — Optimization Foundations
+
+## 🎯 Goal
+Understand optimization-based motion planning.
+
+## Topics
+- Convex sets
+- Constraints
+- Quadratic Programming
+- KKT conditions
+
+## Tools
+- CVXPY
+- OSQP
+
+## Deliverable
+✅ QP-Based Motion Optimizer
+
+### Features
+- Safe velocity optimization
+- Obstacle constraints
+- Goal-directed optimization
+
+## Outcome
+Understand:
+- convex optimization
+- QP-based planning
+- robotics optimization intuition
+
+---
+
+# 🔴 Phase 7 — Optimization-Based Motion Planning
+
+## 🎯 Goal
+Build modern real-time trajectory planners.
+
+## Topics
+- Trajectory optimization
+- Receding horizon control
+- Safe corridor planning
+- MPC intuition
+
+## Algorithms
+- Dynamic Window Approach (DWA)
+- MPC
+- QP trajectory optimization
+
+## Deliverable
+✅ Real-Time Trajectory Planner
+
+### Features
+- Dynamic obstacle avoidance
+- Trajectory rollout
+- Optimization loop
+- Constraint visualization
+
+## Outcome
+Understand:
+- MPC intuition
+- real-time planning systems
+- optimization-based navigation
+
+---
+
+# ⚫ Phase 8 — Sensor Simulation & Perception
+
+## 🎯 Goal
+Learn navigation under uncertainty.
+
+## Topics
+- Lidar simulation
+- Occupancy grids
+- Sensor noise
+- Visibility
+
+## Deliverable
+✅ Sensor-Based Navigation Simulator
+
+### Features
+- Fake lidar
+- Noisy sensing
+- Partial observability
+
+## Outcome
+Understand:
+- sensor limitations
+- uncertainty in robotics
+- perception-aware navigation
+
+---
+
+# ⚪ Phase 9 — Physics & Robotics Simulation
+
+## 🎯 Goal
+Integrate navigation with realistic physics.
+
+## Topics
+- Rigid body dynamics
+- Drone stabilization
+- Trajectory tracking
+- Force application
+
+## Tools
+- PyBullet
+
+## Deliverable
+✅ Autonomous Drone/Robot Simulator
+
+### Features
+- Realistic physics
+- Sensor integration
+- Trajectory tracking
+- Obstacle avoidance
+
+## Outcome
+Understand:
+- robotics simulation
+- physics-aware planning
+- autonomous system integration
+
+---
+
+# 🟢 Phase 10 — Research-Level Systems
+
+## 🎯 Goal
+Understand and reproduce modern motion planning research.
+
+## Topics
+- Nonlinear MPC
+- Safe RL
+- Differentiable planning
+- Trajectory optimization
+
+## Deliverables
+- Paper reproductions
+- Planner benchmarks
+- Custom experiments
+
+## Outcome
+Understand:
+- modern robotics planning
+- optimization-based autonomy
+- research-level navigation systems
+
+---
+
+# 📖 Recommended Resources
+
+## Motion & Steering
+- The Nature of Code
+
+## Game AI
+- Programming Game AI by Example — Mat Buckland
+
+## Optimization
+- Convex Optimization — Stephen Boyd
+
+## Robotics
+- Probabilistic Robotics — Sebastian Thrun
+
+---
+
+# 🚀 Final Goal
+
+By the end of this roadmap, the objective is to understand:
+
+- graph search
+- reactive navigation
+- predictive collision avoidance
+- optimization-based planning
+- trajectory optimization
+- robotics-inspired autonomous systems
